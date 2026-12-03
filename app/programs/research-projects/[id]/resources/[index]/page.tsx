@@ -35,7 +35,6 @@ const ResourceDetailPage = () => {
             setCopied(true);
             setTimeout(() => setCopied(false), 2000);
         } catch {
-            // Clipboard API unavailable — silently ignore, link is still visible/shareable via the address bar.
         }
     };
 
@@ -104,7 +103,6 @@ const ResourceDetailPage = () => {
                             </div>
                         )}
 
-                        {/* Text — full width of its own column, well-spaced and easy to read */}
                         <div>
                             <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide text-blue-600 bg-blue-50 px-2.5 py-1 rounded-full mb-4">
                                 <Icon className="w-3 h-3" /> {meta.label}
