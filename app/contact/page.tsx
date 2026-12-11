@@ -39,7 +39,6 @@ const ContactPage = () => {
                     message: ''
                 });
 
-                // Reset success message after 5 seconds
                 setTimeout(() => {
                     setSubmitSuccess(false);
                 }, 5000);

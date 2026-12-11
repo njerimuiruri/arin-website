@@ -20,15 +20,21 @@ function PlainCards({ items }: { items: TitledItem[] }) {
                     className="rounded-2xl border-t-[3px] bg-white p-6 shadow-sm ring-1 ring-black/5"
                     style={{ borderTopColor: RP.accentWord }}
                 >
-                    <h3 className="mb-2 text-base font-bold leading-snug" style={{ color: RP.ink }}>
-                        {it.title}
-                    </h3>
+                    {it.title && (
+                        <h3 className="mb-2 text-base font-bold leading-snug" style={{ color: RP.ink }}>
+                            {it.title}
+                        </h3>
+                    )}
                     <Html html={it.html} className="text-sm leading-relaxed text-[#5b6a86]" />
                 </div>
             ))}
         </div>
     );
 }
+
+// Lists and images inside a step keep their numbering, bullets and spacing.
+const STEP_CONTENT =
+    '[&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:space-y-1 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1 [&_img]:mt-4 [&_img]:rounded-xl [&_img]:ring-1 [&_img]:ring-black/5';
 
 // <h3> sub-headings become a vertical timeline (phases, stages, steps).
 function Timeline({ steps }: { steps: { title: string; html: string }[] }) {
@@ -50,19 +56,21 @@ function Timeline({ steps }: { steps: { title: string; html: string }[] }) {
                         </h3>
                         <Html
                             html={list ? list.before : s.html}
-                            className="mt-2 max-w-3xl space-y-3 text-[15px] leading-relaxed text-[#5b6a86]"
+                            className={`mt-2 max-w-3xl space-y-3 text-[15px] leading-relaxed text-[#5b6a86] ${STEP_CONTENT}`}
                         />
                         {list && (
                             <div className="mt-5 space-y-3">
                                 {list.items.map((it, j) => (
                                     <div
                                         key={j}
-                                        className="grid gap-1.5 rounded-2xl p-5 sm:grid-cols-[180px_1fr] sm:gap-6"
+                                        className={`grid gap-1.5 rounded-2xl p-5 ${it.title ? 'sm:grid-cols-[180px_1fr] sm:gap-6' : ''}`}
                                         style={{ background: RP.tint }}
                                     >
-                                        <p className="text-sm font-bold" style={{ color: RP.ink }}>
-                                            {it.title}
-                                        </p>
+                                        {it.title && (
+                                            <p className="text-sm font-bold" style={{ color: RP.ink }}>
+                                                {it.title}
+                                            </p>
+                                        )}
                                         <Html html={it.html} className="text-sm leading-relaxed text-[#5b6a86]" />
                                     </div>
                                 ))}

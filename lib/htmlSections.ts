@@ -28,14 +28,49 @@ function splitOn(tag: 'h2' | 'h3', html: string): { before: string; parts: { tit
     return { before: chunks[0].trim(), parts: parts.filter((p) => p.title) };
 }
 
+const hasText = (html: string) => plainText(html).length > 0;
+
 /** Only descriptions with two or more <h2> headings are treated as structured. */
 export function splitDescription(html = ''): { intro: string; sections: HtmlSection[] } {
     const { before, parts } = splitOn('h2', html);
     if (parts.length < 2) return { intro: html, sections: [] };
-    return { intro: before, sections: parts.map((p) => ({ ...p, id: slugify(p.title) })) };
+
+    // A heading followed only by an image (e.g. a partner-logo strip) isn't worth its own
+    // section: fold it into the previous one under a small sub-heading.
+    const merged: { title: string; html: string }[] = [];
+    for (const p of parts) {
+        const prev = merged[merged.length - 1];
+        if (prev && !hasText(p.html) && /<img\b/i.test(p.html)) {
+            prev.html += `<h4>${p.title}</h4>${p.html}`;
+        } else {
+            merged.push({ ...p });
+        }
+    }
+    return { intro: before, sections: merged.map((p) => ({ ...p, id: slugify(p.title) })) };
 }
 
-export const splitSteps = (html: string) => splitOn('h3', html);
+// <p><strong>Work Package One (WP-1):</strong> text…</p> — a labelled paragraph (not in a list).
+const LABEL_P = /(?<!<li[^>]*>\s*)<p([^>]*)>\s*<strong>([^<]{2,80})<\/strong>\s*(:?)([\s\S]*?)<\/p>/gi;
+
+/**
+ * Splits on <h3> sub-headings. Without any, 2+ "Label: text" paragraphs are used as the
+ * steps instead, so a list of work packages / phases still reads as a sequence.
+ */
+export function splitSteps(html: string) {
+    if (!/<h3[\s>]/i.test(html)) {
+        const isLabel = (label: string, colon: string, rest: string) =>
+            (plainText(label).endsWith(':') || colon === ':') && hasText(rest);
+        const count = [...html.matchAll(LABEL_P)].filter((m) => isLabel(m[2], m[3], m[4])).length;
+        if (count >= 2) {
+            html = html.replace(LABEL_P, (m, attrs: string, label: string, colon: string, rest: string) =>
+                isLabel(label, colon, rest)
+                    ? `<h3>${plainText(label).replace(/:$/, '')}</h3><p${attrs}>${rest.trim()}</p>`
+                    : m
+            );
+        }
+    }
+    return splitOn('h3', html);
+}
 
 /**
  * When `html` ends in a single list whose items all read "Bold title: text",
@@ -47,11 +82,14 @@ export function titledList(html: string): { before: string; ordered: boolean; it
     const lis = [...m[3].matchAll(/<li[^>]*>([\s\S]*?)<\/li>/gi)].map((x) =>
         x[1].trim().replace(/^<p[^>]*>/i, '').replace(/<\/p>$/i, '').trim()
     );
+    if (lis.length === 0 || lis.some((li) => !/^<strong>/i.test(li))) return null;
     const items = lis.map((li) => {
-        const t = li.match(/^<strong>([\s\S]*?)<\/strong>\s*:?\s*([\s\S]*)$/i);
-        return t ? { title: plainText(t[1]).replace(/:$/, ''), html: t[2] } : { html: li };
+        const t = li.match(/^<strong>([\s\S]*?)<\/strong>\s*(:?)\s*([\s\S]*)$/i)!;
+        // "Bold title: text" splits into title + body. A bold lead-in that runs on into the
+        // sentence ("<b>Developing methodologies</b> for mapping…") stays whole as the body.
+        const labelled = plainText(t[1]).endsWith(':') || t[2] === ':';
+        return labelled ? { title: plainText(t[1]).replace(/:$/, ''), html: t[3] } : { html: li };
     });
-    if (items.length === 0 || items.some((i) => !i.title)) return null;
     return { before: m[1].trim(), ordered: m[2].toLowerCase() === 'ol', items };
 }
 

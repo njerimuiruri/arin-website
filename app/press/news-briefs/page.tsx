@@ -40,7 +40,7 @@ const NewsBriefsPage = () => {
         fetchBriefs();
     }, []);
 
-    const knownCategories = ['JUCAN', 'Friday Reviews', 'Briefs', 'Climate', 'Energy', 'Agriculture', 'Governance', 'Health', 'Biodiversity'];
+    const knownCategories = ['JUCAN', 'BioCAM4', 'Friday Reviews', 'Briefs', 'Climate', 'Energy', 'Agriculture', 'Governance', 'Health', 'Biodiversity'];
     const dynamicCategories = knownCategories.filter((c) =>
         newsBriefs.some((b: NewsBrief) => b.category === c)
     );

@@ -253,8 +253,9 @@ const ProjectDetailPage = () => {
                     <Band id="news-briefs">
                         <SectionHeading
                             eyebrow="From the project"
-                            title="JUCAN Nature-Based Solutions Knowledge"
-                            accentWord="Exchange Webinar Blogs"
+                            {...(/JUCAN/i.test(project.title)
+                                ? { title: 'JUCAN Nature-Based Solutions Knowledge', accentWord: 'Exchange Webinar Blogs' }
+                                : { title: 'News', accentWord: 'Briefs' })}
                             subtitle="Articles and field reflections published under this project."
                         />
                         <div className="mt-8">
