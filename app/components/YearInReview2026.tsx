@@ -1,6 +1,6 @@
 import { ArrowUpRight, BookOpen, Download } from "lucide-react";
 
-// ARIN Year in Review 2026. The PDF and images are static files in /public,
+// ARIN Year in Review 2026, the annual newsletter. The PDF and images are static files in /public,
 // so this section renders even when the API is unavailable.
 export const YEAR_IN_REVIEW_PDF = "/documents/FINALARINYearinReview2026.pdf";
 const IMG = "/images/year-in-review-2026";
@@ -48,14 +48,14 @@ export default function YearInReview2026({ variant = "home" }: Props) {
                             className="w-full rounded-lg shadow-2xl ring-1 ring-white/10 transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-1deg]"
                         />
                         <span className="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-[#021d49] opacity-0 shadow-lg transition-opacity duration-300 group-hover:opacity-100">
-                            <BookOpen className="w-4 h-4" /> Read the review
+                            <BookOpen className="w-4 h-4" /> Read the newsletter
                         </span>
                     </a>
 
                     {/* Story */}
                     <div>
                         <p className="text-xs font-semibold tracking-[0.25em] uppercase text-[#00c4b3]">
-                            {variant === "home" ? "Annual Review · The story of 2026" : "Featured · Latest annual review"}
+                            {variant === "home" ? "Annual Newsletter · The story of 2026" : "Featured · Annual newsletter"}
                         </p>
                         <h2 className="mt-3 text-3xl md:text-4xl font-bold leading-tight">
                             ARIN Year in Review 2026
@@ -84,7 +84,7 @@ export default function YearInReview2026({ variant = "home" }: Props) {
                                 rel="noopener noreferrer"
                                 className="inline-flex items-center gap-2 rounded-lg bg-[#00c4b3] px-5 py-3 text-sm font-semibold text-[#021d49] shadow-lg hover:bg-[#00ddc9] transition-colors"
                             >
-                                Read the full review <ArrowUpRight className="w-4 h-4" />
+                                Read the full newsletter <ArrowUpRight className="w-4 h-4" />
                             </a>
                             <a
                                 href={YEAR_IN_REVIEW_PDF}
@@ -95,10 +95,10 @@ export default function YearInReview2026({ variant = "home" }: Props) {
                             </a>
                             {variant === "home" && (
                                 <a
-                                    href="/press/annual-reports"
+                                    href="/press/newsletters"
                                     className="inline-flex items-center gap-2 px-2 py-3 text-sm font-semibold text-blue-100 hover:text-white underline-offset-4 hover:underline"
                                 >
-                                    All annual reports
+                                    All newsletters
                                 </a>
                             )}
                         </div>

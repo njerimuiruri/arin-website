@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import { Mail, Calendar, Search, ChevronLeft, ChevronRight, ArrowRight, User } from 'lucide-react';
 import Navbar from '@/app/navbar/Navbar';
 import Footer from '@/app/footer/Footer';
+import YearInReview2026 from '@/app/components/YearInReview2026';
 
 const stripHtml = (html: string) => html ? html.replace(/<[^>]+>/g, '') : '';
 const truncate = (text: string, chars: number) =>
@@ -71,6 +72,9 @@ const NewslettersPage = () => {
                         </div>
                     </div>
                 </section>
+
+                {/* ── Featured: annual newsletter ── */}
+                <YearInReview2026 variant="page" />
 
                 {/* ── Filter bar ── */}
                 <div className="bg-white border-b border-gray-200 sticky top-0 z-10 shadow-sm">

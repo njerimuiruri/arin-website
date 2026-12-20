@@ -6,7 +6,6 @@ import Navbar from '@/app/navbar/Navbar';
 import { getAnnualReports } from '@/services/annualReportsService';
 import type { AnnualReport } from '@/services/annualReportsService';
 import Footer from '@/app/footer/Footer';
-import YearInReview2026 from '@/app/components/YearInReview2026';
 
 const AnnualReportsPage = () => {
     const router = useRouter();
@@ -105,9 +104,6 @@ const AnnualReportsPage = () => {
                         </div>
                     </div>
                 </section>
-
-                {/* Featured: latest annual review */}
-                <YearInReview2026 variant="page" />
 
                 {/* Slim Filter Bar */}
                 <div className="bg-white border-b border-gray-200 shadow-sm">
