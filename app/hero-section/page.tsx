@@ -14,6 +14,7 @@ import { getResearchProjects } from "@/services/researchProjectService";
 import StatsSection from "./sections/StatsSection";
 import AboutSection from "./sections/Aboutsection";
 import StrategicPlanSection from "./sections/StrategicPlanSection";
+import YearInReview2026 from "@/app/components/YearInReview2026";
 
 const partners = [
     { name: "Partner 1", logo: "/partners/adaptation_research_alliance.png" },
@@ -51,6 +52,7 @@ export default async function HeroSection() {
             <DailyHero />
             <AboutSection />
             <StrategicPlanSection />
+            <YearInReview2026 />
 
             <LatestFromArinSection
                 newsBriefs={newsBriefs}
