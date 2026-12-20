@@ -2,7 +2,7 @@ import { ArrowUpRight, BookOpen, Download } from "lucide-react";
 
 // ARIN Year in Review 2026, the annual newsletter. The PDF and images are static files in /public,
 // so this section renders even when the API is unavailable.
-export const YEAR_IN_REVIEW_PDF = "/documents/FINALARINYearinReview2026.pdf";
+export const YEAR_IN_REVIEW_PDF = "/documents/ARIN-Year-In-Review-2026-Newsletter.pdf";
 const IMG = "/images/year-in-review-2026";
 
 const highlights = [
@@ -40,11 +40,11 @@ export default function YearInReview2026({ variant = "home" }: Props) {
                         target="_blank"
                         rel="noopener noreferrer"
                         className="group relative mx-auto w-full max-w-[300px] lg:max-w-none"
-                        aria-label="Open the ARIN Year in Review 2026 (PDF, opens in a new tab)"
+                        aria-label="Open the ARIN Year in Review 2026 Newsletter (PDF, opens in a new tab)"
                     >
                         <img
                             src={`${IMG}/cover.jpg`}
-                            alt="ARIN Year in Review 2026 cover"
+                            alt="ARIN Year in Review 2026 Newsletter cover"
                             className="w-full rounded-lg shadow-2xl ring-1 ring-white/10 transition-transform duration-500 group-hover:-translate-y-1 group-hover:rotate-[-1deg]"
                         />
                         <span className="absolute bottom-4 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full bg-white/95 px-4 py-2 text-sm font-semibold text-[#021d49] opacity-0 shadow-lg transition-opacity duration-300 group-hover:opacity-100">
@@ -58,7 +58,7 @@ export default function YearInReview2026({ variant = "home" }: Props) {
                             {variant === "home" ? "Annual Newsletter · The story of 2026" : "Featured · Annual newsletter"}
                         </p>
                         <h2 className="mt-3 text-3xl md:text-4xl font-bold leading-tight">
-                            ARIN Year in Review 2026
+                            ARIN Year in Review 2026 Newsletter
                         </h2>
                         <p className="mt-2 text-lg text-blue-100">From evidence to action: a year of African-led impact</p>
                         <p className="mt-4 text-sm md:text-base text-blue-100/90 leading-relaxed max-w-2xl">
@@ -88,7 +88,7 @@ export default function YearInReview2026({ variant = "home" }: Props) {
                             </a>
                             <a
                                 href={YEAR_IN_REVIEW_PDF}
-                                download="ARIN-Year-in-Review-2026.pdf"
+                                download="ARIN-Year-In-Review-2026-Newsletter.pdf"
                                 className="inline-flex items-center gap-2 rounded-lg border border-white/30 px-5 py-3 text-sm font-semibold text-white hover:bg-white/10 transition-colors"
                             >
                                 <Download className="w-4 h-4" /> Download PDF (19 MB)
